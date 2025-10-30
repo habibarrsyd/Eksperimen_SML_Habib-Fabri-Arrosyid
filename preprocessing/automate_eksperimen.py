@@ -291,9 +291,11 @@ def main():
     """
     Main function to run the preprocessing pipeline.
     """
-    # Define file paths
-    input_file = r"d:\DICODING\TES_MENTOR\Eksperimen_SML_Habib-Fabri-Arrosyid\raw_dataset\Steel_industry_data.csv"
-    output_file = r"d:\DICODING\TES_MENTOR\Eksperimen_SML_Habib-Fabri-Arrosyid\raw_dataset\steel_preprocessed.csv"
+    # Define file paths (using relative paths for cross-platform compatibility)
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(script_dir)
+    input_file = os.path.join(project_root, "raw_dataset", "Steel_industry_data.csv")
+    output_file = os.path.join(project_root, "raw_dataset", "steel_preprocessed.csv")
     
     # Run preprocessing
     X_train, X_test, y_train, y_test, scaler = preprocess_steel_data(input_file, output_file)
